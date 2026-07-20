@@ -25,4 +25,4 @@ COPY --from=server-build /app/server ./server
 
 WORKDIR /app/server
 EXPOSE 4000
-CMD ["sh", "-c", "until npx prisma db push; do echo 'Waiting for database...'; sleep 2; done && node prisma/seed.js && node dist/index.js"]
+CMD ["sh", "-c", "(npx prisma db push && node prisma/seed.js || echo 'Database migration pending valid DATABASE_URL') & node dist/index.js"]
