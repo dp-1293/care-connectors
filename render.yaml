@@ -2,10 +2,11 @@
 # Documentation: https://render.com/docs/blueprint-spec
 
 services:
-  # Node.js Express API Backend Web Service
+  # Node.js Express API Backend Web Service (Free Instance)
   - type: web
     name: care-connect-api
     runtime: node
+    plan: free
     rootDir: server
     buildCommand: npm install && npm run build
     startCommand: npm run start:prod
@@ -22,10 +23,11 @@ services:
       - key: CLIENT_URL
         sync: false # Set to your care-connect-web URL after deployment (e.g. https://care-connect-web.onrender.com)
 
-  # React / Vite SPA Static Site Frontend
+  # React / Vite SPA Static Site Frontend (Free Tier)
   - type: web
     name: care-connect-web
     runtime: static
+    plan: free
     rootDir: client
     buildCommand: npm install && npm run build
     staticPublishPath: dist
