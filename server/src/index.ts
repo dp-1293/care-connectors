@@ -67,6 +67,23 @@ app.use(
   })
 );
 
+import path from 'path';
+import fs from 'fs';
+
+const clientDist = path.join(process.cwd(), '../client/dist');
+const altClientDist = path.join(process.cwd(), 'client/dist');
+const targetDist = fs.existsSync(clientDist) ? clientDist : (fs.existsSync(altClientDist) ? altClientDist : null);
+
+if (targetDist) {
+  app.use(express.static(targetDist));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/api-docs') || req.path === '/health') {
+      return next();
+    }
+    res.sendFile(path.join(targetDist, 'index.html'));
+  });
+}
+
 app.use(errorHandler);
 
 io.on('connection', (socket) => {
