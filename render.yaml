@@ -1,0 +1,38 @@
+# Render Blueprint Infrastructure-as-Code Configuration
+# Documentation: https://render.com/docs/blueprint-spec
+
+services:
+  # Node.js Express API Backend Web Service
+  - type: web
+    name: care-connect-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Set in Render Dashboard (MySQL connection string)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false # Set to your care-connect-web URL after deployment (e.g. https://care-connect-web.onrender.com)
+
+  # React / Vite SPA Static Site Frontend
+  - type: web
+    name: care-connect-web
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false # Set to care-connect-api URL + /api (e.g. https://care-connect-api.onrender.com/api)
