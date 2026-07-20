@@ -11,7 +11,7 @@ const r = Router();
 const sign = (u: any, refresh = false) =>
   jwt.sign(
     { id: u.id, role: u.role, centerId: u.centerId, name: u.name, phone: u.phone },
-    refresh ? process.env.JWT_REFRESH_SECRET! : process.env.JWT_SECRET!,
+    refresh ? (process.env.JWT_REFRESH_SECRET || 'care-connect-refresh-secret-key-2026') : (process.env.JWT_SECRET || 'care-connect-jwt-secret-key-2026'),
     { expiresIn: refresh ? '7d' : '30m' }
   );
 
